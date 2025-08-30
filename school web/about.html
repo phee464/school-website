@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนสรอยเสรีวิทยา - เกี่ยวกับเรา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="about.css">
+    <script src="about.js"></script>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="top-bar" id="topBar">
+        <div class="container">
+            <div class="top-content">
+                <div class="contact-info">
+                    <span><i class="bi bi-telephone-fill"></i> โทร : 065-9893418</span>
+                    <span><i class="bi bi-envelope-fill"></i> saroyseree@gmail.com</span>
+                </div>
+                <div class="school-name-center">โรงเรียนสรอยเสรีวิทยา</div>
+                <div class="search-box">
+                    <input type="text" placeholder="ค้นหา ...">
+                    <button type="submit"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-banner">
+        <div class="image-container">
+            <img class="banner-image active" src="img/09.jpg" alt="รูปภาพโรงเรียน 1">
+            <img class="banner-image active" src="img/08.jpg" alt="รูปภาพโรงเรียน 2">
+            <img class="banner-image active" src="img/07.jpg" alt="รูปภาพโรงเรียน 3">
+        </div>
+
+        <div class="banner-overlay-content">
+            <h2>เกี่ยวกับเรา</h2>
+            <p>ประวัติ วิสัยทัศน์ พันธกิจ ปรัชญา และสีประจำโรงเรียนสรอยเสรีวิทยา</p>
+        </div>
+
+        <button class="carousel-arrow left" onclick="changeSlide(-1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="carousel-arrow right" onclick="changeSlide(1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <div class="carousel-indicators">
+            <div class="indicator active" onclick="goToSlide(0)"></div>
+            <div class="indicator" onclick="goToSlide(1)"></div>
+            <div class="indicator" onclick="goToSlide(2)"></div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="homepage.html"><i class="bi bi-house-door"></i> หน้าแรก</a></li>
+                <li><a href="announce.html"><i class="bi bi-megaphone"></i> ประกาศ</a></li>
+                <li><a href="about.html" class="active"><i class="bi bi-info-circle"></i> เกี่ยวกับเรา</a></li>
+                <li><a href="info.html"><i class="bi bi-building"></i> ข้อมูลโรงเรียน</a></li>
+                <li><a href="staff.html"><i class="bi bi-people"></i> ข้อมูลบุคลากร</a></li>
+                <li><a href="eservice.html"><i class="bi bi-laptop"></i> E-Service</a></li>
+                <li><a href="elearning.html"><i class="bi bi-book"></i> E-Learning</a></li>
+                <li><a href="oit.html"><i class="bi bi-bar-chart"></i> OIT 2568</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-layout">
+        <div class="left-column animate-on-scroll">
+            <div class="side-menu">
+                <h3>เมนูหลัก</h3>
+                <ul>
+                    <li><a href="homepage.html"><i class="bi bi-house-door"></i> หน้าแรก</a></li>
+                    <li><a href="announce.html"><i class="bi bi-megaphone"></i> ประกาศ</a></li>
+                    <li><a href="about.html" class="active"><i class="bi bi-info-circle"></i> เกี่ยวกับเรา</a></li>
+                    <li><a href="info.html"><i class="bi bi-building"></i> ข้อมูลโรงเรียน</a></li>
+                    <li><a href="staff.html"><i class="bi bi-people"></i> ข้อมูลบุคลากร</a></li>
+                    <li><a href="eservice.html"><i class="bi bi-laptop"></i> E-Service</a></li>
+                    <li><a href="elearning.html"><i class="bi bi-book"></i> E-Learning</a></li>
+                    <li><a href="oit.html"><i class="bi bi-bar-chart"></i> OIT 2568</a></li>
+                </ul>
+            </div>
+            
+            <div class="related-links" style="margin-top: 30px;">
+                <h3>ลิงก์ที่เกี่ยวข้อง</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;">
+                        <a href="#" style="color: #ccc; text-decoration: none; transition: all 0.3s ease; display: block; padding: 8px 12px; border-radius: 8px;">
+                            <i class="bi bi-diagram-3" style="margin-right: 8px;"></i> โครงสร้างองค์กร
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="#" style="color: #ccc; text-decoration: none; transition: all 0.3s ease; display: block; padding: 8px 12px; border-radius: 8px;">
+                            <i class="bi bi-person-badge" style="margin-right: 8px;"></i> ทำเนียบผู้บริหาร
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="#" style="color: #ccc; text-decoration: none; transition: all 0.3s ease; display: block; padding: 8px 12px; border-radius: 8px;">
+                            <i class="bi bi-telephone" style="margin-right: 8px;"></i> ติดต่อสอบถาม
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="middle-column animate-on-scroll">
+            <h3 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px; background: linear-gradient(45deg, #FDC601, #FFE135); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ประวัติโรงเรียนสรอยเสรีวิทยา</h3>
+            
+            <section class="about-section">
+                <h4><i class="bi bi-clock-history" style="margin-right: 10px;"></i>ประวัติความเป็นมา</h4>
+                <p>โรงเรียนสรอยเสรีวิทยา ก่อตั้งขึ้นเมื่อปี พ.ศ. 25XX ด้วยความมุ่งมั่นที่จะเป็นสถานศึกษาชั้นนำที่ผลิตบุคลากรคุณภาพสู่สังคม โดยเริ่มต้นจากการเป็นโรงเรียนขนาดเล็กที่มีนักเรียนเพียงไม่กี่สิบคน จนกระทั่งปัจจุบันได้เติบโตเป็นโรงเรียนขนาดใหญ่ที่มีความพร้อมทั้งด้านอาคารสถานที่ อุปกรณ์การเรียนการสอน และบุคลากรที่มีคุณภาพ</p>
+                <p>ตลอดระยะเวลาที่ผ่านมา โรงเรียนได้ยึดมั่นในหลักการจัดการศึกษาที่เน้นผู้เรียนเป็นสำคัญ พัฒนาหลักสูตรให้ทันสมัย ตอบสนองต่อการเปลี่ยนแปลงของโลก และปลูกฝังคุณธรรมจริยธรรมควบคู่ไปกับการให้ความรู้ทางวิชาการ</p>
+            </section>
+
+            <section class="about-section">
+                <h4><i class="bi bi-eye" style="margin-right: 10px;"></i>วิสัยทัศน์</h4>
+                <p style="font-style: italic; font-size: 1.2rem; text-align: center; padding: 20px; background: rgba(253, 198, 1, 0.1); border-radius: 15px; border-left: 4px solid #FDC601;">"เป็นสถานศึกษาชั้นนำที่มุ่งมั่นพัฒนานักเรียนให้มีความรู้ ความสามารถ คุณธรรม จริยธรรม และทักษะชีวิต เพื่อเป็นพลเมืองที่ดีของสังคม"</p>
+            </section>
+
+            <section class="about-section">
+                <h4><i class="bi bi-target" style="margin-right: 10px;"></i>พันธกิจ</h4>
+                <ul>
+                    <li>จัดการเรียนการสอนที่มีคุณภาพ ครอบคลุมทุกกลุ่มสาระการเรียนรู้</li>
+                    <li>ส่งเสริมและพัฒนานักเรียนให้มีความเป็นเลิศทางวิชาการ ควบคู่ไปกับการมีคุณธรรม จริยธรรม</li>
+                    <li>สร้างบรรยากาศการเรียนรู้ที่เอื้อต่อการพัฒนาศักยภาพของนักเรียนอย่างเต็มที่</li>
+                    <li>ส่งเสริมความร่วมมือระหว่างโรงเรียน บ้าน ชุมชน และหน่วยงานภายนอก</li>
+                    <li>พัฒนาบุคลากรให้มีความรู้ ความสามารถ และเป็นแบบอย่างที่ดี</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h4><i class="bi bi-lightbulb" style="margin-right: 10px;"></i>ปรัชญา</h4>
+                <p style="font-style: italic; font-size: 1.3rem; text-align: center; padding: 25px; background: rgba(253, 198, 1, 0.1); border-radius: 15px; border: 2px solid rgba(253, 198, 1, 0.3);">"ความรู้คู่คุณธรรม นำพาสู่ความเป็นเลิศ"</p>
+            </section>
+
+            <section class="about-section">
+                <h4><i class="bi bi-palette" style="margin-right: 10px;"></i>สีประจำโรงเรียน</h4>
+                <div style="display: flex; align-items: center; gap: 20px; padding: 20px; background: rgba(253, 198, 1, 0.05); border-radius: 15px; margin-bottom: 15px;">
+                    <div style="display: flex; gap: 15px;">
+                        <div style="width: 60px; height: 60px; background: #FDC601; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 15px rgba(253, 198, 1, 0.4);"></div>
+                        <div style="width: 60px; height: 60px; background: #000; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);"></div>
+                    </div>
+                    <div>
+                        <p><strong style="color: #FDC601;">เหลือง-ดำ:</strong></p>
+                        <p><strong style="color: #FDC601;">สีเหลือง</strong> หมายถึง แสงสว่างแห่งปัญญา ความรุ่งเรือง และความสดใส</p>
+                        <p><strong style="color: #ccc;">สีดำ</strong> หมายถึง ความเข้มแข็ง ความอดทน และความมั่นคง</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="right-column animate-on-scroll">
+            <div class="side-content-box">
+                <h3>รูปภาพโรงเรียน</h3>
+                <img src="https://scontent.fcnx4-1.fna.fbcdn.net/v/t39.30808-6/496922726_1016782093921968_1019748129382711455_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_ohc=AbeAU9OLU5oQ7kNvwFf3bTc&_nc_oc=AdmIor4CoJWYn8XPYnKVPuIaArL2aDRdwxqzMGAtt1vvYJiem2smJkHcAXdCJpv8pNU&_nc_zt=23&_nc_ht=scontent.fcnx4-1.fna&_nc_gid=wtDbDcFu2dGYXdYvcL7p9g&oh=00_AfO53WisW9FcxKtP-cSQoDh_TL8_pZuZj4FYQY48HUTiYQ&oe=6867F451" alt="รูปอาคารเรียน">
+                <p>บรรยากาศภายในโรงเรียน</p>
+            </div>
+            
+            <div class="side-content-box">
+                <h3>รางวัลและเกียรติยศ</h3>
+                <ul>
+                    <li><a href="#"><i class="bi bi-trophy" style="margin-right: 8px; color: #FDC601;"></i>รางวัลโรงเรียนต้นแบบ</a></li>
+                    <li><a href="#"><i class="bi bi-award" style="margin-right: 8px; color: #FDC601;"></i>ผลงานวิชาการดีเด่น</a></li>
+                    <li><a href="#"><i class="bi bi-star" style="margin-right: 8px; color: #FDC601;"></i>กิจกรรมดีเด่น</a></li>
+                    <li><a href="#"><i class="bi bi-gem" style="margin-right: 8px; color: #FDC601;"></i>โรงเรียนคุณภาพ</a></li>
+                    <li><a href="#"><i class="bi bi-mortarboard" style="margin-right: 8px; color: #FDC601;"></i>ผลงานนักเรียนดีเด่น</a></li>
+                </ul>
+            </div>
+
+            <div class="side-content-box">
+                <h3>สถิติโรงเรียน</h3>
+                <div style="background: rgba(253, 198, 1, 0.05); padding: 20px; border-radius: 15px;">
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(253, 198, 1, 0.3);">
+                        <span>นักเรียนทั้งหมด</span>
+                        <strong style="color: #FDC601;">1,247 คน</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(253, 198, 1, 0.3);">
+                        <span>ครูและบุคลากร</span>
+                        <strong style="color: #FDC601;">89 คน</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(253, 198, 1, 0.3);">
+                        <span>ห้องเรียน</span>
+                        <strong style="color: #FDC601;">36 ห้อง</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+                        <span>ก่อตั้งมาแล้ว</span>
+                        <strong style="color: #FDC601;">XX ปี</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-section contact-info-footer animate-on-scroll">
+                <h4>ติดต่อโรงเรียน</h4>
+                <p><strong>โรงเรียนสรอยเสรีวิทยา</strong></p>
+                <p><i class="bi bi-geo-alt-fill" style="margin-right: 8px;"></i>123 หมู่ 1 บ้านสรอย ตำบลสรอย อำเภอวังชิ้น จังหวัดแพร่</p>
+                <p><i class="bi bi-telephone-fill" style="margin-right: 8px;"></i>โทร: 065-9893418</p>
+                <p><i class="bi bi-printer-fill" style="margin-right: 8px;"></i>แฟกซ์: 065-9893418</p>
+                <p><i class="bi bi-envelope-fill" style="margin-right: 8px;"></i>อีเมล: saroyseree@gmail.com</p>
+            </div>
+            
+            <div class="footer-section quick-links-footer animate-on-scroll">
+                <h4>ลิงก์ด่วน</h4>
+                <ul>
+                    <li><a href="#"><i class="bi bi-chevron-right" style="margin-right: 5px;"></i>โครงสร้างผู้บริหาร</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right" style="margin-right: 5px;"></i>แผนผังเว็บไซต์</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right" style="margin-right: 5px;"></i>นโยบายความเป็นส่วนตัว</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right" style="margin-right: 5px;"></i>เงื่อนไขการใช้งาน</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right" style="margin-right: 5px;"></i>แผนพัฒนาโรงเรียน</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section social-media-footer animate-on-scroll">
+                <h4>ติดตามเรา</h4>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="#" title="Line"><i class="bi bi-line"></i></a>
+                    <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9rem;">ติดตามข่าวสารและกิจกรรมของโรงเรียนได้ทุกวัน</p>
+            </div>
+            
+            <div class="footer-section email-subscribe animate-on-scroll">
+                <h4>รับข่าวสารจากโรงเรียน</h4>
+                <p>สมัครรับข่าวสารและข้อมูลกิจกรรมล่าสุดจากโรงเรียน</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="กรอกอีเมลของคุณ" id="newsletter-email">
+                    <button onclick="subscribeNewsletter()">
+                        <i class="bi bi-envelope-plus" style="margin-right: 5px;"></i>สมัครรับข่าวสาร
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2568 โรงเรียนสรอยเสรีวิทยา - พัฒนาโดยฝ่าย ICT | <span style="color: #FDC601;">All Rights Reserved</span></p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="about.js"></script>
+</body>
+</html>

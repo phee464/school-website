@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนสรอยเสรีวิทยา - ประกาศ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 25%, #444444 50%, #2d2d2d 75%, #1a1a1a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(15px);
+            color: #FDC601;
+            padding: 10px 0;
+            font-size: 0.9em;
+            border-bottom: 1px solid rgba(253, 198, 1, 0.2);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info span:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .school-name-center {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #FFF;
+            text-shadow: 0 0 10px rgba(253, 198, 1, 0.3);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(253, 198, 1, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(253, 198, 1, 0.6); }
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .search-box input {
+            border: 2px solid rgba(253, 198, 1, 0.3);
+            padding: 8px 40px 8px 15px;
+            border-radius: 25px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 200px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input:focus {
+            width: 250px;
+            border-color: #FDC601;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(253, 198, 1, 0.3);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #FDC601;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 60px;
+            z-index: 999;
+            border-bottom: 1px solid rgba(253, 198, 1, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .main-nav {
+            padding: 15px 0;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .main-nav ul li a {
+            color: #FDC601;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253, 198, 1, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .main-nav ul li a:hover::before {
+            left: 100%;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active {
+            background: linear-gradient(45deg, #FDC601, #FFD700);
+            color: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(253, 198, 1, 0.3);
+        }
+
+        /* Main Banner */
+        .main-banner {
+            margin-top: 140px;
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+        }
+
+        .image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .banner-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            filter: brightness(0.4) contrast(1.1);
+        }
+
+        .banner-image.active {
+            opacity: 1;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .banner-overlay-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            max-width: 90%;
+            border: 1px solid rgba(253, 198, 1, 0.3);
+        }
+
+        .banner-overlay-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #FDC601, #FFD700, #FFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(253, 198, 1, 0.3)); }
+            50% { filter: drop-shadow(0 0 20px rgba(253, 198, 1, 0.6)); }
+        }
+
+        .banner-overlay-content p {
+            font-size: 1.3rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            line-height: 1.5;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(253, 198, 1, 0.2);
+            border: 2px solid rgba(253, 198, 1, 0.5);
+            color: #FDC601;
+            padding: 15px 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 15;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(253, 198, 1, 0.3);
+            border-color: #FDC601;
+            transform: translateY(-50%) scale(1.1);
+            color: #fff;
+        }
+
+        .carousel-arrow.left {
+            left: 30px;
+        }
+
+        .carousel-arrow.right {
+            right: 30px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 15;
+        }
+
+        .indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(253, 198, 1, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator.active {
+            background: #FDC601;
+            transform: scale(1.3);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 15px rgba(253, 198, 1, 0.5);
+        }
+
+        .indicator:hover {
+            background: rgba(253, 198, 1, 0.8);
+            transform: scale(1.1);
+        }
+
+        /* Main Content Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 30px;
+            margin: 50px auto;
+            max-width: 1400px;
+            padding: 0 20px;
+        }
+
+        .content-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(253, 198, 1, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(253, 198, 1, 0.05), rgba(255, 215, 0, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(253, 198, 1, 0.15);
+            border-color: #FDC601;
+        }
+
+        .section-title {
+            color: #FDC601;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #FDC601, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-left: 4px solid #FDC601;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        /* Left Column */
+        .left-column .side-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .left-column .side-menu ul li {
+            margin-bottom: 8px;
+        }
+
+        .left-column .side-menu ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            padding: 12px 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-column .side-menu ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253, 198, 1, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .left-column .side-menu ul li a:hover::before {
+            left: 100%;
+        }
+
+        .left-column .side-menu ul li a:hover,
+        .left-column .side-menu ul li a.active {
+            background: linear-gradient(45deg, #FDC601, #FFD700);
+            color: #1a1a1a;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(253, 198, 1, 0.3);
+        }
+
+        .calendar-events {
+            margin-top: 30px;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(253, 198, 1, 0.05);
+            border-left: 3px solid #FDC601;
+            transition: all 0.3s ease;
+        }
+
+        .event-item:hover {
+            background: rgba(253, 198, 1, 0.1);
+            transform: translateX(5px);
+        }
+
+        .event-date {
+            background: linear-gradient(45deg, #FDC601, #FFD700);
+            color: #1a1a1a;
+            padding: 10px 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-right: 15px;
+            flex-shrink: 0;
+            min-width: 70px;
+        }
+
+        .event-info h4 {
+            margin: 0 0 5px;
+            font-size: 1.1em;
+            color: #FDC601;
+        }
+
+        .event-info p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        /* Middle Column */
+        .middle-column {
+            position: relative;
+        }
+
+        .announcements-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .announcements-header h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #FDC601, #FFD700, #FFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .facebook-link-container {
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .facebook-link-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .facebook-btn {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FDC601 0%, #FFD700 30%, #FF8F00 60%, #424242 90%, #1a1a1a 100%);
+            color: white;
+            padding: 20px 25px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(253, 198, 1, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facebook-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .facebook-btn:hover::before {
+            left: 100%;
+        }
+
+        .facebook-btn:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC107 30%, #FF6F00 60%, #212121 90%, #000000 100%);
+            box-shadow: 0 15px 40px rgba(253, 198, 1, 0.4);
+            transform: scale(1.02);
+        }
+
+        .facebook-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .facebook-btn:hover .facebook-icon {
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        .announcements-section {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(45, 45, 45, 0.9) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(253, 198, 1, 0.2);
+        }
+
+        .announcement-item {
+            background: rgba(253, 198, 1, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-left: 4px solid #FDC601;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .announcement-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(253, 198, 1, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .announcement-item:hover::before {
+            opacity: 1;
+        }
+
+        .announcement-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 12px 35px rgba(253, 198, 1, 0.15);
+            border-left-color: #FFD700;
+        }
+
+        .announcement-date {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #FDC601;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .announcement-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #FDC601;
+            line-height: 1.3;
+        }
+
+        .announcement-content {
+            line-height: 1.6;
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        /* Right Column */
+        .right-column .stats-card {
+            background: rgba(253, 198, 1, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(253, 198, 1, 0.2);
+        }
+
+        .stats-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .stats-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(253, 198, 1, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stats-list li:hover {
+            color: #FDC601;
+            transform: translateX(5px);
+        }
+
+        .stats-list li:last-child {
+            border-bottom: none;
+        }
+
+        .stats-list li strong {
+            color: #FDC601;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(15px);
+            color: #FDC601;
+            padding: 50px 0 30px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(253, 198, 1, 0.3);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.4em;
+            color: #FDC601;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 2px solid #FDC601;
+            padding-bottom: 8px;
+        }
+
+        .footer-section p,
+        .footer-section ul {
+            color: #ccc;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li:hover {
+            color: #FDC601;
+            transform: translateX(5px);
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #FDC601;
+        }
+
+        .social-icons a {
+            color: #FDC601;
+            font-size: 1.8em;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #FFD700;
+            transform: translateY(-3px);
+        }
+
+        .email-subscribe input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(253, 198, 1, 0.3);
+            border-radius: 25px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .email-subscribe input[type="email"]:focus {
+            border-color: #FDC601;
+            box-shadow: 0 0 15px rgba(253, 198, 1, 0.3);
+            outline: none;
+        }
+
+        .email-subscribe button {
+            background: linear-gradient(45deg, #FDC601, #FFD700);
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .email-subscribe button:hover {
+            background: linear-gradient(45deg, #FFD700, #FFC107);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(253, 198, 1, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(253, 198, 1, 0.2);
+            color: #999;
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #FDC601, #FFD700);
+            z-index: 10000;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .banner-overlay-content h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .school-name-center {
+                order: -1;
+            }
+            
+            .main-nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .main-nav ul li a {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+            
+            .banner-overlay-content {
+                padding: 25px;
+            }
+            
+            .banner-overlay-content h2 {
+                font-size: 2rem;
+            }
+            
+            .banner-overlay-content p {
+                font-size: 1.1rem;
+            }
+            
+            .carousel-arrow {
+                padding: 12px 16px;
+                font-size: 1.3rem;
+            }
+            
+            .facebook-btn {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+                gap: 15px;
+            }
+            
+            .facebook-icon {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-overlay-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .banner-overlay-content p {
+                font-size: 1rem;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .loading-fade-in.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Enhanced Hover Effects */
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(253, 198, 1, 0.3);
+        }
+
+        /* Pulse Animation for Important Elements */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(253, 198, 1, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(253, 198, 1, 0.6);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="progress-bar"></div>
+
+    <!-- Top Bar: Contact Info and Search -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="bi bi-telephone-fill"></i> โทร : 065-9893418</span>
+                <span><i class="bi bi-envelope-fill"></i> saroyseree@gmail.com</span>
+            </div>
+
+    <!-- Header / Main Navigation -->
+    <header>
+        <nav class="main-nav">
+            <ul class="container">
+                <li><a href="homepage.html"><i class="bi bi-house-door"></i> หน้าแรก</a></li>
+                <li><a href="announce.html" class="active"><i class="bi bi-megaphone"></i> ประกาศ</a></li>
+                <li><a href="about.html"><i class="bi bi-info-circle"></i> เกี่ยวกับเรา</a></li>
+                <li><a href="info.html"><i class="bi bi-building"></i> ข้อมูลโรงเรียน</a></li>
+                <li><a href="staff.html"><i class="bi bi-people"></i> ข้อมูลบุคลากร</a></li>
+                <li><a href="eservice.html"><i class="bi bi-laptop"></i> E-Service</a></li>
+                <li><a href="elearning.html"><i class="bi bi-book"></i> E-Learning</a></li>
+                <li><a href="oit.html"><i class="bi bi-bar-chart"></i> OIT 2568</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Banner Section -->
+    <header class="main-banner">
+        <div class="image-container">
+            <img class="banner-image active" 
+                 src="https://placehold.co/1400x700/2d2d2d/FDC601?text=โรงเรียนสรอยเสรีวิทยา" 
+                 alt="รูปภาพโรงเรียน 1">
+            
+            <img class="banner-image" 
+                 src="https://placehold.co/1400x700/444444/FFD700?text=อาคารเรียน+สมัยใหม่" 
+                 alt="รูปภาพโรงเรียน 2">
+            
+            <img class="banner-image" 
+                 src="https://placehold.co/1400x700/1a1a1a/FDC601?text=นักเรียน+และ+ครู" 
+                 alt="รูปภาพโรงเรียน 3">
+        </div>
+
+        <div class="banner-overlay-content">
+            <h2>📢 ประกาศกำหนดการสอบปลายภาคเรียนที่ 1/2568</h2>
+            <p>โรงเรียนขอแจ้งกำหนดการสอบปลายภาคเรียนที่ 1 ประจำปีการศึกษา 2568 โดยจะเริ่มตั้งแต่วันที่ 20-25 ตุลาคม 2568 ตรวจสอบตารางสอบได้ที่ลิงก์ด้านล่าง</p>
+        </div>
+
+        <button class="carousel-arrow left" onclick="changeSlide(-1)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="carousel-arrow right" onclick="changeSlide(1)">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <div class="carousel-indicators">
+            <div class="indicator active" onclick="goToSlide(0)"></div>
+            <div class="indicator" onclick="goToSlide(1)"></div>
+            <div class="indicator" onclick="goToSlide(2)"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="main-layout">
+        <!-- Left Column: Side Menu and Calendar -->
+        <div class="content-card left-column loading-fade-in">
+            <div class="side-menu">
+                <h3 class="section-title">📋 เมนูหลัก</h3>
+                <ul>
+                    <li><a href="homepage.html"><i class="bi bi-house-door"></i> หน้าแรก</a></li>
+                    <li><a href="announce.html" class="active"><i class="bi bi-megaphone"></i> ประกาศ</a></li>
+                    <li><a href="about.html"><i class="bi bi-info-circle"></i> เกี่ยวกับเรา</a></li>
+                    <li><a href="info.html"><i class="bi bi-building"></i> ข้อมูลโรงเรียน</a></li>
+                    <li><a href="staff.html"><i class="bi bi-people"></i> ข้อมูลบุคลากร</a></li>
+                    <li><a href="eservice.html"><i class="bi bi-laptop"></i> E-Service</a></li>
+                    <li><a href="elearning.html"><i class="bi bi-book"></i> E-Learning</a></li>
+                    <li><a href="oit.html"><i class="bi bi-bar-chart"></i> OIT 2568</a></li>
+                </ul>
+            </div>
+
+            <div class="calendar-events">
+                <h3 class="section-title">📅 ปฏิทินกิจกรรม</h3>
+                <div class="event-item hover-glow">
+                    <div class="event-date">15<br><span style="font-size: 0.8em;">มิ.ย.</span></div>
+                    <div class="event-info">
+                        <h4>🙏 วันไหว้ครู ประจำปี 2568</h4>
+                        <p>เวลา 08:30-12:00 น.</p>
+                    </div>
+                </div>
+                <div class="event-item hover-glow">
+                    <div class="event-date">20<br><span style="font-size: 0.8em;">มิ.ย.</span></div>
+                    <div class="event-info">
+                        <h4>🏆 การแข่งขัน ทักษะวิชาการ</h4>
+                        <p>เวลา 09:00-16:00 น.</p>
+                    </div>
+                </div>
+                <div class="event-item hover-glow">
+                    <div class="event-date">28<br><span style="font-size: 0.8em;">มิ.ย.</span></div>
+                    <div class="event-info">
+                        <h4>📚 กิจกรรม วันสุนทรภู่</h4>
+                        <p>เวลา 08:30-15:30 น.</p>
+                    </div>
+                </div>
+                <a href="#" class="facebook-btn" style="margin-top: 20px; padding: 10px 20px; font-size: 0.9rem;">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>ดูปฏิทินทั้งหมด</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Middle Column: Main Announcements Content -->
+        <div class="content-card middle-column loading-fade-in">
+            <div class="announcements-header">
+                <h3>📢 ประกาศโรงเรียนทั้งหมด</h3>
+                <p style="color: #ccc; font-size: 1.1rem;">ติดตามข่าวสารและประกาศสำคัญจากโรงเรียน</p>
+            </div>
+            
+            <div class="facebook-link-container pulse-glow">
+                <a href="https://placehold.co/400x300/FDC601/1a1a1a?text=Facebook+Page" target="_blank" class="facebook-btn">
+                    <img src="https://placehold.co/60x60/4267B2/FFF?text=f" alt="Facebook Icon" class="facebook-icon">
+                    <div class="facebook-text">
+                        <span class="facebook-title">🏫 Facebook โรงเรียนสรอยเสรีวิทยา</span>
+                        <span class="facebook-subtitle">คลิกที่นี่เพื่อเข้าชมเพจหลัก และติดตามข่าวสารล่าสุด</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="facebook-link-container pulse-glow">
+                <a href="https://www.facebook.com/profile.php?id=100067705604515" target="_blank" class="facebook-btn">
+                    <img src="https://placehold.co/60x60/E91E63/FFF?text=📷" alt="Facebook Gallery Icon" class="facebook-icon">
+                    <div class="facebook-text">
+                        <span class="facebook-title">📸 Facebook ภาพกิจกรรม</span>
+                        <span class="facebook-subtitle">คลิกที่นี่เพื่อดูภาพกิจกรรมและความเคลื่อนไหวของโรงเรียน</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="announcements-section">
+                <h4 class="section-title">📋 ประกาศล่าสุด</h4>
+                
+                <div class="announcement-item hover-glow loading-fade-in">
+                    <div class="announcement-date">📅 2 กรกฎาคม 2568</div>
+                    <div class="announcement-title">🏆 ผลการแข่งขันโอลิมปิกวิชาการระดับชาติ</div>
+                    <div class="announcement-content">
+                        ขอแสดงความยินดีกับนักเรียนที่ได้รับรางวัลเหรียญทอง เหรียญเงิน และเหรียญทองแดง จากการแข่งขันโอลิมปิกวิชาการระดับชาติ ประจำปี 2568 โดยมีนักเรียนเก่งๆ ของโรงเรียนสรอยเสรีวิทยาที่ได้แสดงความสามารถอันโดดเด่น
+                    </div>
+                </div>
+
+                <div class="announcement-item hover-glow loading-fade-in">
+                    <div class="announcement-date">📅 1 กรกฎาคม 2568</div>
+                    <div class="announcement-title">📚 ประกาศเปิดภาคเรียนที่ 1 ปีการศึกษา 2568</div>
+                    <div class="announcement-content">
+                        การเปิดภาคเรียนที่ 1 ปีการศึกษา 2568 กำหนดเปิดเรียนวันที่ 15 พฤษภาคม 2568 นักเรียนทุกระดับชั้นต้องมาโรงเรียนตรงเวลา พร้อมชุดนักเรียนที่ถูกต้องและอุปกรณ์การเรียนครบถ้วน
+                    </div>
+                </div>
+
+                <div class="announcement-item hover-glow loading-fade-in">
+                    <div class="announcement-date">📅 30 มิถุนายน 2568</div>
+                    <div class="announcement-title">🎓 ประกาศรายชื่อผู้สำเร็จการศึกษา</div>
+                    <div class="announcement-content">
+                        ประกาศรายชื่อนักเรียนที่สำเร็จการศึกษาระดับชั้นมัธยมศึกษาตอนต้น และมัธยมศึกษาตอนปลาย ประจำปีการศึกษา 2567 พร้อมกำหนดการพิธีไหว้ครูและรับประกาศนียบัตร
+                    </div>
+                </div>
+
+                <div class="announcement-item hover-glow loading-fade-in">
+                    <div class="announcement-date">📅 28 มิถุนายน 2568</div>
+                    <div class="announcement-title">🌱 โครงการอนุรักษ์สิ่งแวดล้อม</div>
+                    <div class="announcement-content">
+                        เชิญชวนนักเรียน ครู และผู้ปกครอง ร่วมกิจกรรมปลูกต้นไม้และการจัดการขยะ เพื่อสร้างสิ่งแวดล้อมที่ดีในโรงเรียน ภายใต้โครงการโรงเรียนสีเขียว เพื่อความยั่งยืน
+                    </div>
+                </div>
+
+                <div class="announcement-item hover-glow loading-fade-in">
+                    <div class="announcement-date">📅 25 มิถุนายน 2568</div>
+                    <div class="announcement-title">💻 การอบรมเทคโนโลยีการศึกษา</div>
+                    <div class="announcement-content">
+                        จัดการอบรมเทคโนโลยีการศึกษาสำหรับครูและนักเรียน เพื่อเพิ่มทักษะด้านดิจิทัล และการใช้งานแพลตฟอร์มการเรียนรู้ออนไลน์ รวมถึงการสร้างสื่อการสอนแบบโต้ตอบ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Statistics and Related Info -->
+        <div class="content-card right-column loading-fade-in">
+            <div>
+                <h3 class="section-title">📊 สถิติประกาศ</h3>
+                <div class="stats-card">
+                    <ul class="stats-list">
+                        <li>ประกาศทั้งหมด: <strong>152</strong></li>
+                        <li>ประกาศใหม่สัปดาห์นี้: <strong>10</strong></li>
+                        <li>ประกาศเด่น: <strong>5</strong></li>
+                        <li>ประกาศด่วน: <strong>2</strong></li>
+                        <li>การดูประกาศ: <strong>2,847</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3 class="section-title">🔗 ลิงก์ที่เกี่ยวข้อง</h3>
+                <div class="stats-card">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 15px;">
+                            <a href="#" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; transition: all 0.3s ease;" 
+                               onmouseover="this.style.backgroundColor='rgba(253,198,1,0.1)'; this.style.color='#FDC601';" 
+                               onmouseout="this.style.backgroundColor=''; this.style.color='#ccc';">
+                                <i class="bi bi-file-earmark-text"></i> ประกาศรับสมัคร
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <a href="#" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; transition: all 0.3s ease;" 
+                               onmouseover="this.style.backgroundColor='rgba(253,198,1,0.1)'; this.style.color='#FDC601';" 
+                               onmouseout="this.style.backgroundColor=''; this.style.color='#ccc';">
+                                <i class="bi bi-mortarboard"></i> ประกาศจากฝ่ายวิชาการ
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <a href="#" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; transition: all 0.3s ease;" 
+                               onmouseover="this.style.backgroundColor='rgba(253,198,1,0.1)'; this.style.color='#FDC601';" 
+                               onmouseout="this.style.backgroundColor=''; this.style.color='#ccc';">
+                                <i class="bi bi-building"></i> ประกาศจากฝ่ายบริหาร
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <a href="#" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; transition: all 0.3s ease;" 
+                               onmouseover="this.style.backgroundColor='rgba(253,198,1,0.1)'; this.style.color='#FDC601';" 
+                               onmouseout="this.style.backgroundColor=''; this.style.color='#ccc';">
+                                <i class="bi bi-calendar-event"></i> ประกาศกิจกรรม
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3 class="section-title">🔔 การแจ้งเตือน</h3>
+                <div class="stats-card">
+                    <p style="color: #ccc; margin-bottom: 15px;">สมัครรับการแจ้งเตือนประกาศใหม่</p>
+                    <div class="email-subscribe">
+                        <input type="email" placeholder="กรอกอีเมลของคุณ" style="margin-bottom: 10px;">
+                        <button onclick="alert('สมัครรับการแจ้งเตือนเรียบร้อยแล้ว!')">
+                            <i class="bi bi-bell"></i> สมัครแจ้งเตือน
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-section">
+                <h4>📍 ติดต่อโรงเรียน</h4>
+                <p><strong>โรงเรียนสรอยเสรีวิทยา</strong></p>
+                <p>123 หมู่ 1 บ้านสรอย ตำบลสรอย<br>อำเภอวังชิ้น จังหวัดแพร่</p>
+                <p><i class="bi bi-telephone-fill"></i> โทร: 065-9893418</p>
+                <p><i class="bi bi-printer-fill"></i> แฟกซ์: 065-9893418</p>
+                <p><i class="bi bi-envelope-fill"></i> อีเมล: saroyseree@gmail.com</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>🔗 ลิงก์ด่วน</h4>
+                <ul>
+                    <li><a href="#">โครงสร้างผู้บริหาร</a></li>
+                    <li><a href="#">แผนผังเว็บไซต์</a></li>
+                    <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+                    <li><a href="#">คู่มือการใช้งานเว็บไซต์</a></li>
+                    <li><a href="#">ช่องทางการร้องเรียน</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>📱 ติดตามเรา</h4>
+                <div class="social-icons">
+                    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="#" title="Line"><i class="bi bi-line"></i></a>
+                    <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                </div>
+                <p style="margin-top: 15px; color: #ccc;">ติดตามข่าวสารและกิจกรรมของโรงเรียนผ่านช่องทางโซเชียลมีเดีย</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>📧 สมัครรับข่าวสาร</h4>
+                <p>รับข่าวสารล่าสุดจากโรงเรียนส่งตรงถึงอีเมลของคุณ</p>
+                <div class="email-subscribe">
+                    <input type="email" placeholder="กรอกอีเมลของคุณที่นี่">
+                    <button onclick="subscribeNewsletter()">
+                        <i class="bi bi-send"></i> สมัครสมาชิก
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2568 โรงเรียนสรอยเสรีวิทยา - พัฒนาโดยฝ่าย ICT | ออกแบบด้วยเทคโนโลยีสมัยใหม่</p>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const images = document.querySelectorAll('.banner-image');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = images.length;
+        let autoSlideInterval;
+
+        function showSlide(index) {
+            images.forEach(img => img.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            images[index].classList.add('active');
+            indicators[index].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            showSlide(currentSlide);
+            resetAutoSlide();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+            resetAutoSlide();
+        }
+
+        function autoSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(autoSlide, 5000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        function resetAutoSlide() {
+            stopAutoSlide();
+            startAutoSlide();
+        }
+
+        // Initialize carousel
+        startAutoSlide();
+
+        const banner = document.querySelector('.main-banner');
+        banner.addEventListener('mouseenter', stopAutoSlide);
+        banner.addEventListener('mouseleave', startAutoSlide);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Touch/Swipe support
+        let startX = 0;
+        let endX = 0;
+        const swipeThreshold = 50;
+
+        banner.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].clientX;
+        });
+
+        banner.addEventListener('touchend', function(e) {
+            endX = e.changedTouches[0].clientX;
+            const difference = startX - endX;
+            
+            if (Math.abs(difference) > swipeThreshold) {
+                if (difference > 0) {
+                    changeSlide(1);
+                } else {
+                    changeSlide(-1);
+                }
+            }
+        });
+
+        // Prevent image dragging
+        images.forEach(img => {
+            img.addEventListener('dragstart', function(e) {
+                e.preventDefault();
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            const progressBar = document.querySelector('.progress-bar');
+            progressBar.style.width = scrollPercent + '%';
+        });
+
+        // Enhanced Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const scrolled = window.scrollY;
+            
+            if (scrolled > 100) {
+                header.style.background = 'rgba(26, 26, 26, 0.98)';
+                header.style.backdropFilter = 'blur(20px)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(26, 26, 26, 0.95)';
+                header.style.backdropFilter = 'blur(15px)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Loading animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('loaded');
+                    }, index * 150);
+                }
+            });
+        }, observerOptions);
+
+        // Initialize loading animations
+        document.querySelectorAll('.loading-fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        const searchButton = document.querySelector('.search-box button');
+
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                // Highlight matching content
+                highlightSearchResults(query);
+                // Smooth scroll to first result
+                const firstResult = document.querySelector('.search-highlight');
+                if (firstResult) {
+                    firstResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        function highlightSearchResults(query) {
+            // Remove previous highlights
+            document.querySelectorAll('.search-highlight').forEach(el => {
+                el.classList.remove('search-highlight');
+            });
+
+            // Add highlight class to matching elements
+            const announcementItems = document.querySelectorAll('.announcement-item');
+            announcementItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query.toLowerCase())) {
+                    item.classList.add('search-highlight');
+                    item.style.border = '2px solid #FDC601';
+                    item.style.boxShadow = '0 0 20px rgba(253, 198, 1, 0.3)';
+                }
+            });
+        }
+
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Clear search highlights when input is cleared
+        searchInput.addEventListener('input', function() {
+            if (this.value.trim() === '') {
+                document.querySelectorAll('.search-highlight').forEach(el => {
+                    el.classList.remove('search-highlight');
+                    el.style.border = '';
+                    el.style.boxShadow = '';
+                });
+            }
+        });
+
+        // Facebook links click tracking with animation
+        document.querySelectorAll('.facebook-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Add click animation
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                // Track click (for analytics if needed)
+                console.log('Facebook link clicked:', this.href);
+            });
+        });
+
+        // Newsletter subscription
+        function subscribeNewsletter() {
+            const emailInputs = document.querySelectorAll('input[type="email"]');
+            let hasValidEmail = false;
+            
+            emailInputs.forEach(input => {
+                const email = input.value.trim();
+                if (email && validateEmail(email)) {
+                    hasValidEmail = true;
+                    input.value = '';
+                    
+                    // Show success animation
+                    const button = input.nextElementSibling;
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<i class="bi bi-check-circle"></i> สำเร็จ!';
+                    button.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
+                    
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.background = '';
+                    }, 3000);
+                }
+            });
+            
+            if (hasValidEmail) {
+                showNotification('สมัครรับข่าวสารเรียบร้อยแล้ว! 🎉', 'success');
+            } else {
+                showNotification('กรุณากรอกอีเมลที่ถูกต้อง', 'error');
+            }
+        }
+
+        // Email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="bi bi-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(45deg, #28a745, #20c997)' : 
+                            type === 'error' ? 'linear-gradient(45deg, #dc3545, #e74c3c)' : 
+                            'linear-gradient(45deg, #FDC601, #FFD700)'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                z-index: 10001;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Auto remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Enhanced hover effects for cards
+        document.querySelectorAll('.content-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.01)';
+                this.style.boxShadow = '0 20px 50px rgba(253, 198, 1, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Parallax effect for banner content
+        window.addEventListener('scroll', function() {
+            const scrolled = window.scrollY;
+            const bannerContent = document.querySelector('.banner-overlay-content');
+            
+            if (bannerContent && scrolled < window.innerHeight) {
+                bannerContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                bannerContent.style.opacity = Math.max(0.3, 1 - scrolled / 600);
+            }
+        });
+
+        // Dynamic typing effect for banner title
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect on page load
+        window.addEventListener('load', function() {
+            const bannerTitle = document.querySelector('.banner-overlay-content h2');
+            const originalText = bannerTitle.textContent;
+            
+            setTimeout(() => {
+                typeWriter(bannerTitle, originalText, 30);
+            }, 1000);
+        });
+
+        // Enhanced search with auto-suggestions
+        const searchSuggestions = [
+            'ประกาศรับสมัคร',
+            'ตารางสอบ',
+            'ผลการแข่งขัน',
+            'กิจกรรมโรงเรียน',
+            'วันไหว้ครู',
+            'ภาคเรียนใหม่',
+            'ทุนการศึกษา',
+            'การสมัครเรียน'
+        ];
+
+        let suggestionBox = null;
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            
+            if (query.length > 0) {
+                showSearchSuggestions(query);
+            } else {
+                hideSearchSuggestions();
+            }
+        });
+
+        function showSearchSuggestions(query) {
+            const matches = searchSuggestions.filter(item => 
+                item.toLowerCase().includes(query)
+            );
+            
+            if (matches.length > 0 && !suggestionBox) {
+                suggestionBox = document.createElement('div');
+                suggestionBox.className = 'search-suggestions';
+                suggestionBox.style.cssText = `
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: rgba(26, 26, 26, 0.95);
+                    backdrop-filter: blur(15px);
+                    border: 1px solid rgba(253, 198, 1, 0.3);
+                    border-radius: 10px;
+                    margin-top: 5px;
+                    max-height: 200px;
+                    overflow-y: auto;
+                    z-index: 1000;
+                `;
+                
+                matches.forEach(match => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.textContent = match;
+                    suggestionItem.style.cssText = `
+                        padding: 10px 15px;
+                        color: #ccc;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        border-bottom: 1px solid rgba(253, 198, 1, 0.1);
+                    `;
+                    
+                    suggestionItem.addEventListener('mouseenter', function() {
+                        this.style.backgroundColor = 'rgba(253, 198, 1, 0.1)';
+                        this.style.color = '#FDC601';
+                    });
+                    
+                    suggestionItem.addEventListener('mouseleave', function() {
+                        this.style.backgroundColor = '';
+                        this.style.color = '#ccc';
+                    });
+                    
+                    suggestionItem.addEventListener('click', function() {
+                        searchInput.value = this.textContent;
+                        hideSearchSuggestions();
+                        performSearch();
+                    });
+                    
+                    suggestionBox.appendChild(suggestionItem);
+                });
+                
+                document.querySelector('.search-box').appendChild(suggestionBox);
+            }
+        }
+
+        function hideSearchSuggestions() {
+            if (suggestionBox) {
+                suggestionBox.remove();
+                suggestionBox = null;
+            }
+        }
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-box')) {
+                hideSearchSuggestions();
+            }
+        });
+
+        // Advanced scroll animations
+        const animateOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    
+                    if (element.classList.contains('announcement-item')) {
+                        element.style.animation = 'slideInFromLeft 0.6s ease forwards';
+                    } else if (element.classList.contains('event-item')) {
+                        element.style.animation = 'slideInFromRight 0.6s ease forwards';
+                    } else {
+                        element.style.animation = 'fadeInUp 0.8s ease forwards';
+                    }
+                    
+                    animateOnScroll.unobserve(element);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        // Add scroll animations to elements
+        document.querySelectorAll('.announcement-item, .event-item, .stats-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            animateOnScroll.observe(el);
+        });
+
+        // Add custom CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromLeft {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            @keyframes slideInFromRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .search-suggestions::-webkit-scrollbar {
+                width: 6px;
+            }
+            
+            .search-suggestions::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 3px;
+            }
+            
+            .search-suggestions::-webkit-scrollbar-thumb {
+                background: rgba(253, 198, 1, 0.5);
+                border-radius: 3px;
+            }
+            
+            .search-suggestions::-webkit-scrollbar-thumb:hover {
+                background: rgba(253, 198, 1, 0.7);
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Page load performance optimization
+        window.addEventListener('load', function() {
+            // Preload images
+            const imageUrls = [
+                'https://placehold.co/1400x700/2d2d2d/FDC601?text=โรงเรียนสรอยเสรีวิทยา',
+                'https://placehold.co/1400x700/444444/FFD700?text=อาคารเรียน+สมัยใหม่',
+                'https://placehold.co/1400x700/1a1a1a/FDC601?text=นักเรียน+และ+ครู'
+            ];
+            
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+            
+            // Show page load completion
+            showNotification('เว็บไซต์โหลดเสร็จเรียบร้อยแล้ว! 🚀', 'success');
+        });
+
+        // Add ripple effect to buttons
+        function addRippleEffect(element) {
+            element.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        }
+
+        // Apply ripple effect to buttons
+        document.querySelectorAll('.facebook-btn, .email-subscribe button').forEach(addRippleEffect);
+
+        // Add CSS for ripple animation
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+
+        console.log('🎉 โรงเรียนสรอยเสรีวิทยา - เว็บไซต์ประกาศ พร้อมใช้งานแล้ว!');
+    </script>
+</body>
+</html>
+            <div class="school-name-center">โรงเรียนสรอยเสรีวิทยา</div>
+            <div class="search-box">
+                <input type="text" placeholder="ค้นหา ...">
+                <button type="submit"><i class="bi bi-search"></i></button>
+            </div>
+        </div>

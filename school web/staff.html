@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนสรอยเสรีวิทยา - ข้อมูลบุคลากร</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #1a1a00 0%, #2d2d00 25%, #404000 50%, #2d2d00 75%, #1a1a00 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 0, 0.95);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(253, 198, 1, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(45, 45, 0, 0.9);
+            color: #FDC601;
+            padding: 8px 0;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .top-bar .contact-info span {
+            margin-right: 20px;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .top-bar .contact-info span:hover {
+            color: #ffffff;
+        }
+
+        .top-bar .contact-info i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        .top-bar .school-name-center {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #FDC601;
+            flex-grow: 1;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(253, 198, 1, 0.3);
+            }
+            50% { 
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 20px rgba(253, 198, 1, 0.6);
+            }
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .search-box input {
+            border: 2px solid rgba(253, 198, 1, 0.3);
+            padding: 8px 15px;
+            border-radius: 25px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            width: 180px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input:focus {
+            width: 220px;
+            border-color: #FDC601;
+            box-shadow: 0 0 15px rgba(253, 198, 1, 0.3);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box button {
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            border: none;
+            color: #1a1a00;
+            padding: 8px 12px;
+            cursor: pointer;
+            margin-left: -40px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(253, 198, 1, 0.4);
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            background: rgba(26, 26, 0, 0.9);
+            padding: 15px 0;
+            backdrop-filter: blur(15px);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .main-nav ul li a {
+            color: #FDC601;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253, 198, 1, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .main-nav ul li a:hover::before {
+            left: 100%;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active {
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            color: #1a1a00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 198, 1, 0.4);
+        }
+
+        .main-nav ul li a i {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .main-nav ul li a:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 120px;
+            background: linear-gradient(135deg, rgba(26, 26, 0, 0.8), rgba(45, 45, 0, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(253,198,1,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(253, 198, 1, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255, 219, 77, 0.1) 0%, transparent 50%);
+            animation: heroGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #FDC601, #ffffff, #ffdb4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: heroTitle 2s ease-out;
+        }
+
+        @keyframes heroTitle {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: heroText 2s ease-out 0.5s both;
+        }
+
+        @keyframes heroText {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            padding: 100px 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .content-card {
+            background: rgba(26, 26, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(253, 198, 1, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(253, 198, 1, 0.05), rgba(255, 219, 77, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(253, 198, 1, 0.2);
+            border-color: #FDC601;
+        }
+
+        .content-card h3 {
+            color: #FDC601;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-left: 5px solid #FDC601;
+            padding-left: 15px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Staff Grid */
+        .staff-section {
+            margin-bottom: 40px;
+        }
+
+        .staff-section h4 {
+            color: #FDC601;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .staff-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            border-radius: 2px;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .staff-card {
+            text-align: center;
+            background: rgba(45, 45, 0, 0.6);
+            padding: 25px 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(253, 198, 1, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(253, 198, 1, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .staff-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .staff-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(253, 198, 1, 0.3);
+            border-color: #FDC601;
+        }
+
+        .staff-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #FDC601;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .staff-card:hover img {
+            border-color: #ffdb4d;
+            box-shadow: 0 0 20px rgba(253, 198, 1, 0.5);
+            transform: scale(1.05);
+        }
+
+        .staff-card h5 {
+            margin: 10px 0;
+            font-size: 1.2em;
+            color: #FDC601;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .staff-card p {
+            margin: 5px 0;
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        .staff-card strong {
+            color: #FDC601;
+        }
+
+        /* Sidebar Content */
+        .sidebar-content {
+            position: sticky;
+            top: 140px;
+        }
+
+        .side-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .side-menu ul li {
+            margin-bottom: 12px;
+        }
+
+        .side-menu ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .side-menu ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253, 198, 1, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .side-menu ul li a:hover::before {
+            left: 100%;
+        }
+
+        .side-menu ul li a:hover,
+        .side-menu ul li a.active {
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            color: #1a1a00;
+            transform: translateX(10px);
+        }
+
+        .side-menu ul li a i {
+            font-size: 1.3em;
+            transition: transform 0.3s ease;
+        }
+
+        .side-menu ul li a:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Right Sidebar */
+        .side-content-box {
+            background: rgba(45, 45, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid rgba(253, 198, 1, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .side-content-box:hover {
+            border-color: #FDC601;
+            box-shadow: 0 10px 25px rgba(253, 198, 1, 0.2);
+        }
+
+        .styled-link {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px 0;
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            color: #1a1a00;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(253, 198, 1, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .styled-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .styled-link:hover::before {
+            left: 100%;
+        }
+
+        .styled-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(253, 198, 1, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 0, 0.95);
+            color: #FDC601;
+            padding: 50px 0 30px;
+            margin-top: 50px;
+            backdrop-filter: blur(15px);
+            border-top: 2px solid rgba(253, 198, 1, 0.3);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.4em;
+            color: #FDC601;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #FDC601;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .footer-section p,
+        .footer-section ul {
+            color: rgba(255, 255, 255, 0.8);
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #FDC601;
+        }
+
+        .social-icons a {
+            color: #FDC601;
+            font-size: 1.8em;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: #ffffff;
+            transform: translateY(-3px) scale(1.2);
+        }
+
+        .email-subscribe input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(253, 198, 1, 0.3);
+            border-radius: 25px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            backdrop-filter: blur(10px);
+        }
+
+        .email-subscribe input[type="email"]:focus {
+            outline: none;
+            border-color: #FDC601;
+            box-shadow: 0 0 15px rgba(253, 198, 1, 0.3);
+        }
+
+        .email-subscribe button {
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            color: #1a1a00;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .email-subscribe button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(253, 198, 1, 0.4);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(253, 198, 1, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #FDC601, #ffdb4d);
+            z-index: 10000;
+            transition: width 0.3s ease;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #FDC601, #ffdb4d);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                opacity: 0.6;
+            }
+            25% { 
+                transform: translateY(-20px) rotate(90deg); 
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg); 
+                opacity: 1;
+            }
+            75% { 
+                transform: translateY(-20px) rotate(270deg); 
+                opacity: 0.8;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .loading-dots div {
+            position: absolute;
+            top: 33px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #FDC601;
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+
+        .loading-dots div:nth-child(1) {
+            left: 8px;
+            animation: loading1 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(2) {
+            left: 8px;
+            animation: loading2 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(3) {
+            left: 32px;
+            animation: loading2 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(4) {
+            left: 56px;
+            animation: loading3 0.6s infinite;
+        }
+
+        @keyframes loading1 {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes loading3 {
+            0% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+
+        @keyframes loading2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(24px, 0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .sidebar-content {
+                position: static;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .main-nav ul li a {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .staff-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 15px;
+            }
+
+            .staff-card img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .top-bar .school-name-center {
+                order: -1;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .staff-card {
+                padding: 15px;
+            }
+
+            .staff-card img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .search-box input {
+                width: 120px;
+            }
+
+            .search-box input:focus {
+                width: 150px;
+            }
+        }
+
+        /* Fade-in Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse Animation for Important Elements */
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Header -->
+    <header>
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="bi bi-telephone-fill"></i> โทร : 065-9893418</span>
+                    <span><i class="bi bi-envelope-fill"></i> saroyseree@gmail.com</span>
+                </div>
+                <div class="school-name-center">โรงเรียนสรอยเสรีวิทยา</div>
+                <div class="search-box">
+                    <input type="text" placeholder="ค้นหา...">
+                    <button type="submit"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="container">
+                <ul>
+                    <li><a href="homepage.html"><i class="bi bi-house-door"></i> หน้าแรก</a></li>
+                    <li><a href="announce.html"><i class="bi bi-megaphone"></i> ประกาศ</a></li>
+                    <li><a href="about.html"><i class="bi bi-info-circle"></i> เกี่ยวกับเรา</a></li>
+                    <li><a href="info.html"><i class="bi bi-building"></i> ข้อมูลโรงเรียน</a></li>
+                    <li><a href="staff.html" class="active"><i class="bi bi-people"></i> ข้อมูลบุคลากร</a></li>
+                    <li><a href="eservice.html"><i class="bi bi-laptop"></i> E-Service</a></li>
+                    <li><a href="elearning.html"><i class="bi bi-book"></i> E-Learning</a></li>
+                    <li><a href="oit.html"><i class="bi bi-bar-chart"></i> OIT 2568</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ข้อมูลบุคลากร</h1>
+                <p>รายชื่อผู้บริหาร คณะครู และเจ้าหน้าที่โรงเรียนสรอยเสรีวิทยา</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Left Sidebar -->
+                <div class="content-card sidebar-content">
+                    <div class="side-menu">
+                        <h3>เมนูหลัก</h3>
+                        <ul>
+                            <li><a href="homepage.html"><i class="bi bi-house-door"></i> หน้าแรก</a></li>
+                            <li><a href="announce.html"><i class="bi bi-megaphone"></i> ประกาศ</a></li>
+                            <li><a href="about.html"><i class="bi bi-info-circle"></i> เกี่ยวกับเรา</a></li>
+                            <li><a href="info.html"><i class="bi bi-building"></i> ข้อมูลโรงเรียน</a></li>
+                            <li><a href="staff.html" class="active"><i class="bi bi-people"></i> ข้อมูลบุคลากร</a></li>
+                            <li><a href="eservice.html"><i class="bi bi-laptop"></i> E-Service</a></li>
+                            <li><a href="elearning.html"><i class="bi bi-book"></i> E-Learning</a></li>
+                            <li><a href="oit.html"><i class="bi bi-bar-chart"></i> OIT 2568</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="related-links" style="margin-top: 30px;">
+                        <h3>ลิงก์ที่เกี่ยวข้อง</h3>
+                        <ul>
+                            <li><a href="#"><i class="bi bi-award"></i> ทำเนียบศิษย์เก่า</a></li>
+                            <li><a href="#"><i class="bi bi-calendar-event"></i> ปฏิทินกิจกรรม</a></li>
+                            <li><a href="#"><i class="bi bi-file-text"></i> คู่มือนักเรียน</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="content-card">
+                    <h3>รายชื่อผู้บริหารและบุคลากรโรงเรียนสรอยเสรีวิทยา</h3>
+                    
+                    <!-- Executive Section -->
+                    <section class="staff-section fade-in">
+                        <h4><i class="bi bi-shield-check"></i> ผู้บริหาร</h4>
+                        <div class="staff-grid">
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน.png" alt="รูปภาพผู้อำนวยการ" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ผู้อำนวยการ</text></svg>'">
+                                <h5>ว่าที่ร้อยตรี ปฏิภาณ อินทเนตร</h5>
+                                <p><strong>ตำแหน่ง:</strong> ผู้อำนวยการโรงเรียน</p>
+                                <p><strong>เบอร์โทรศัพท์:</strong> 092-1569154</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (1).png" alt="รูปภาพรองผู้อำนวยการ" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" fill=\"%23000\">รองผู้อำนวยการ</text></svg>'">
+                                <h5>นายพิสิษฐ์ เชิงแก้ว</h5>
+                                <p><strong>ตำแหน่ง:</strong> รองผู้อำนวยการโรงเรียน</p>
+                                <p><strong>เบอร์โทรศัพท์:</strong> 0864205488</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Teachers Section -->
+                    <section class="staff-section fade-in">
+                        <h4><i class="bi bi-mortarboard"></i> คณะครูและบุคลากร</h4>
+                        <div class="staff-grid">
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (2).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายวัฒนพงค์ วงค์รัตน์</h5>
+                                <p><strong>กลุ่มสาระ:</strong> คณิตศาสตร์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (3).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายอนุศาสน์ หงษ์แก้ว</h5>
+                                <p><strong>กลุ่มสาระ:</strong> คณิตศาสตร์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (4).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายกฤษณะพันธ แก่นมณี</h5>
+                                <p><strong>กลุ่มสาระ:</strong> วิทยาศาสตร์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (5).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวธิติมน กำมาแสน</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ภาษาต่างประเทศ</p>
+                                <p><strong>ชั้น:</strong> ทุกระดับ</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (6).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวชลธิชา สวะนา</h5>
+                                <p><strong>กลุ่มสาระ:</strong> สังคม</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (7).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวพิมพ์ชนก คะลา</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ภาษาไทย</p>
+                                <p><strong>ชั้น:</strong> ทุกระดับ</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (8).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายชินศาสน์ คำหอม</h5>
+                                <p><strong>กลุ่มสาระ:</strong> พละศึกษา</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (9).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวกัญญ์วรา ขันวิเศษ</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ชีววิทยา</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (10).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวศิริลักษณ์ คำหอม</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ศิลปะ</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (11).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายจักรกฤษณ์ คำสว่าง</h5>
+                                <p><strong>กลุ่มสาระ:</strong> พละศึกษา</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนต้น</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (15).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>ว่าที่ ร.ต.ศุภกร บัวดี</h5>
+                                <p><strong>กลุ่มสาระ:</strong> หน้าที่พลเมือง</p>
+                                <p><strong>ชั้น:</strong> ทุกระดับ</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (16).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาววาสนา จันตาอุด</h5>
+                                <p><strong>กลุ่มสาระ:</strong> หน้าที่พลเมือง</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนต้น</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (17).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวนวรัตน์ กวางวิเศษ</h5>
+                                <p><strong>กลุ่มสาระ:</strong> คณิตศาสตร์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (19).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายธันยวิทย์ จันแก้ว</h5>
+                                <p><strong>กลุ่มสาระ:</strong> คณิตศาสตร์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (20).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายธงชาติ ปวรเมธีกุล</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ประวัติศาสตร์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนต้น</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (21).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นางสาวพัชรีพรรณ ใจเหิน</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ฟิสิกส์</p>
+                                <p><strong>ชั้น:</strong> มัธยมศึกษาตอนปลาย</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (22).png" alt="รูปภาพครู" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">ครู</text></svg>'">
+                                <h5>นายจตุพล ใจยวน</h5>
+                                <p><strong>กลุ่มสาระ:</strong> ดนตรี</p>
+                                <p><strong>ชั้น:</strong> ทุกระดับ</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Support Staff Section -->
+                    <section class="staff-section fade-in">
+                        <h4><i class="bi bi-tools"></i> เจ้าหน้าที่สนับสนุน</h4>
+                        <div class="staff-grid">
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (12).png" alt="รูปภาพเจ้าหน้าที่" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">เจ้าหน้าที่</text></svg>'">
+                                <h5>นางจิตต์จุฑา อินทะวงศ์</h5>
+                                <p><strong>ตำแหน่ง:</strong> เจ้าหน้าที่ธุรการ</p>
+                                <p><strong>งาน:</strong> งานสารบรรณ</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (13).png" alt="รูปภาพเจ้าหน้าที่" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">เจ้าหน้าที่</text></svg>'">
+                                <h5>นางอรชัญ กรองศรี</h5>
+                                <p><strong>ตำแหน่ง:</strong> แม่บ้าน</p>
+                                <p><strong>งาน:</strong> ดูแลความสะอาด</p>
+                            </div>
+                            <div class="staff-card">
+                                <img src="img/ALL ข้าราชการครู บุคลากรโรงเรียน (14).png" alt="รูปภาพเจ้าหน้าที่" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><rect width=\"120\" height=\"120\" fill=\"%23FDC601\"/><text x=\"60\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"%23000\">เจ้าหน้าที่</text></svg>'">
+                                <h5>นายยศพล มโนรมณ์</h5>
+                                <p><strong>ตำแหน่ง:</strong> ภารโรง</p>
+                                <p><strong>งาน:</strong> ดูแลอาคารสถานที่</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="content-card sidebar-content">
+                    <div class="side-content-box">
+                        <h3><i class="bi bi-diagram-3"></i> โครงสร้างบุคลากร</h3>
+                        <p>แผนผังโครงสร้างการบริหารโรงเรียนและการจัดสายงาน</p>
+                        <a href="https://drive.google.com/file/d/1Gxd5io6dY0OUlGtboCO2A4opPiwWtjWX/view?usp=sharing" target="_blank" class="styled-link">
+                            <i class="bi bi-download"></i> ดาวน์โหลดโครงสร้าง
+                        </a>
+                    </div>
+                    
+                    <div class="side-content-box">
+                        <h3><i class="bi bi-person-plus"></i> ตำแหน่งว่าง</h3>
+                        <ul>
+                            <li><a href="#" class="simple-styled-link"><i class="bi bi-calculator"></i> ครูคณิตศาสตร์</a></li>
+                            <li><a href="#" class="simple-styled-link"><i class="bi bi-file-text"></i> เจ้าหน้าที่ธุรการ</a></li>
+                            <li><a href="#" class="simple-styled-link"><i class="bi bi-laptop"></i> ครูคอมพิวเตอร์</a></li>
+                        </ul>
+                        <a href="#" class="styled-link">
+                            <i class="bi bi-briefcase"></i> สมัครงาน
+                        </a>
+                    </div>
+
+                    <div class="side-content-box">
+                        <h3><i class="bi bi-graph-up"></i> สถิติบุคลากร</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(253,198,1,0.2);">
+                                <span>ผู้บริหาร</span>
+                                <strong style="color: #FDC601;">2 คน</strong>
+                            </li>
+                            <li style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(253,198,1,0.2);">
+                                <span>ครูผู้สอน</span>
+                                <strong style="color: #FDC601;">18 คน</strong>
+                            </li>
+                            <li style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(253,198,1,0.2);">
+                                <span>เจ้าหน้าที่</span>
+                                <strong style="color: #FDC601;">3 คน</strong>
+                            </li>
+                            <li style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                <span>รวมทั้งหมด</span>
+                                <strong style="color: #FDC601;">23 คน</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="side-content-box">
+                        <h3><i class="bi bi-award"></i> ผลงานเด่น</h3>
+                        <p>บุคลากรของเราได้รับรางวัลและยกย่องในด้านต่างๆ</p>
+                        <ul>
+                            <li><a href="#" class="simple-styled-link">รางวัลครูดีเด่น 2567</a></li>
+                            <li><a href="#" class="simple-styled-link">รางวัลนวัตกรรมการสอน</a></li>
+                            <li><a href="#" class="simple-styled-link">รางวัลการบริการดีเด่น</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4><i class="bi bi-building"></i> ติดต่อโรงเรียน</h4>
+                    <p><strong>โรงเรียนสรอยเสรีวิทยา</strong></p>
+                    <p>123 หมู่ 1 บ้านสรอย ตำบลสรอย อำเภอวังชิ้น จังหวัดแพร่</p>
+                    <p><i class="bi bi-telephone-fill"></i> โทร: 065-9893418</p>
+                    <p><i class="bi bi-printer-fill"></i> แฟกซ์: 065-9893418</p>
+                    <p><i class="bi bi-envelope-fill"></i> อีเมล: saroyseree@gmail.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><i class="bi bi-link-45deg"></i> ลิงก์ด่วน</h4>
+                    <ul>
+                        <li><a href="#">โครงสร้างผู้บริหาร</a></li>
+                        <li><a href="#">แผนผังเว็บไซต์</a></li>
+                        <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="#">แบบฟอร์มต่างๆ</a></li>
+                        <li><a href="#">ข้อมูลการเปิดเผย</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><i class="bi bi-share"></i> ติดตามเรา</h4>
+                    <div class="social-icons">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="#" title="Line"><i class="bi bi-line"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;">ติดตามข่าวสารและกิจกรรมของโรงเรียนได้ที่โซเชียลมีเดีย</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><i class="bi bi-envelope-heart"></i> สมัครรับข่าวสาร</h4>
+                    <p>รับข่าวสารล่าสุดจากโรงเรียนส่งตรงถึงอีเมลของคุณ</p>
+                    <div class="email-subscribe">
+                        <input type="email" placeholder="กรอกอีเมลของคุณที่นี่">
+                        <button type="submit">
+                            <i class="bi bi-send"></i> สมัคร
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2568 โรงเรียนสรอยเสรีวิทยา - พัฒนาโดยฝ่าย ICT | 
+                <span class="pulse">🌟 เว็บไซต์รุ่นใหม่ พัฒนาด้วยเทคโนโลยีล้ำสมัย</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Scroll Progress Indicator
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.querySelector('.scroll-progress').style.width = scrollPercent + '%';
+        });
+
+        // Enhanced Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const scrolled = window.scrollY;
+            
+            if (scrolled > 100) {
+                header.style.background = 'rgba(26, 26, 0, 0.98)';
+                header.style.backdropFilter = 'blur(20px)';
+                header.style.boxShadow = '0 8px 32px rgba(253, 198, 1, 0.1)';
+            } else {
+                header.style.background = 'rgba(26, 26, 0, 0.95)';
+                header.style.backdropFilter = 'blur(15px)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const fadeObserver = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100); // Stagger animation
+                }
+            });
+        }, observerOptions);
+
+        // Apply fade-in animation to elements
+        document.querySelectorAll('.fade-in').forEach(element => {
+            fadeObserver.observe(element);
+        });
+
+        // Staff Card Hover Effects with Sound (Optional)
+        document.querySelectorAll('.staff-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-12px) scale(1.03)';
+                
+                // Add glowing effect to the image
+                const img = this.querySelector('img');
+                if (img) {
+                    img.style.boxShadow = '0 0 30px rgba(253, 198, 1, 0.8)';
+                    img.style.filter = 'brightness(1.1) contrast(1.1)';
+                }
+                
+                // Add text shadow to name
+                const name = this.querySelector('h5');
+                if (name) {
+                    name.style.textShadow = '0 0 10px rgba(253, 198, 1, 0.8)';
+                }
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                
+                const img = this.querySelector('img');
+                if (img) {
+                    img.style.boxShadow = '';
+                    img.style.filter = '';
+                }
+                
+                const name = this.querySelector('h5');
+                if (name) {
+                    name.style.textShadow = '';
+                }
+            });
+        });
+
+        // Enhanced Button Ripple Effects
+        document.querySelectorAll('.styled-link, .email-subscribe button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.4);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                    z-index: 1;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    if (ripple.parentNode) {
+                        ripple.remove();
+                    }
+                }, 600);
+            });
+        });
+
+        // Navigation Link Active State Management
+        function setActiveNavigation() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.main-nav a, .side-menu a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Search Functionality Enhancement
+        const searchInput = document.querySelector('.search-box input');
+        const searchButton = document.querySelector('.search-box button');
+
+        if (searchInput && searchButton) {
+            // Add search functionality
+            function performSearch() {
+                const query = searchInput.value.trim().toLowerCase();
+                if (query) {
+                    // Highlight matching staff names
+                    const staffCards = document.querySelectorAll('.staff-card');
+                    let found = false;
+                    
+                    staffCards.forEach(card => {
+                        const name = card.querySelector('h5').textContent.toLowerCase();
+                        const subject = card.querySelector('p').textContent.toLowerCase();
+                        
+                        if (name.includes(query) || subject.includes(query)) {
+                            card.style.border = '3px solid #FDC601';
+                            card.style.boxShadow = '0 0 20px rgba(253, 198, 1, 0.6)';
+                            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            found = true;
+                        } else {
+                            card.style.border = '';
+                            card.style.boxShadow = '';
+                        }
+                    });
+                    
+                    if (!found) {
+                        alert('ไม่พบข้อมูลที่ค้นหา');
+                    }
+                }
+            }
+
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // Clear search highlights when input is cleared
+            searchInput.addEventListener('input', function() {
+                if (this.value === '') {
+                    document.querySelectorAll('.staff-card').forEach(card => {
+                        card.style.border = '';
+                        card.style.boxShadow = '';
+                    });
+                }
+            });
+        }
+
+        // Floating Elements Enhanced Animation
+        function enhanceFloatingElements() {
+            const floatingElements = document.querySelectorAll('.floating-element');
+            
+            floatingElements.forEach((element, index) => {
+                element.style.animation = `float ${8 + index * 2}s ease-in-out infinite`;
+                element.style.animationDelay = `${index * 2}s`;
+                
+                // Add random movement on mouse hover
+                document.addEventListener('mousemove', function(e) {
+                    const mouseX = e.clientX / window.innerWidth;
+                    const mouseY = e.clientY / window.innerHeight;
+                    
+                    const speed = (index + 1) * 0.3;
+                    const x = (mouseX - 0.5) * speed * 15;
+                    const y = (mouseY - 0.5) * speed * 15;
+                    
+                    element.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            });
+        }
+
+        // Initialize enhanced floating elements
+        enhanceFloatingElements();
+
+        // Page Load Animations
+        window.addEventListener('load', function() {
+            // Animate hero content
+            const heroElements = document.querySelectorAll('.hero h1, .hero p');
+            heroElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                
+                setTimeout(() => {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, 300 + (index * 200));
+            });
+
+            // Set active navigation
+            setActiveNavigation();
+        });
+
+        // Enhanced Menu Interactions
+        document.querySelectorAll('.side-menu a, .main-nav a').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(8px) scale(1.02)';
+                this.style.textShadow = '0 2px 8px rgba(253, 198, 1, 0.4)';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = '';
+                    this.style.textShadow = '';
+                }
+            });
+        });
+
+        // Social Media Icons Enhancement
+        document.querySelectorAll('.social-icons a').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.3) rotate(10deg)';
+                this.style.textShadow = '0 4px 12px rgba(253, 198, 1, 0.6)';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.textShadow = '';
+            });
+        });
+
+        // Advanced Error Handling for Images
+        document.querySelectorAll('.staff-card img').forEach(img => {
+            img.addEventListener('error', function() {
+                // Create a more attractive placeholder
+                const name = this.nextElementSibling ? this.nextElementSibling.textContent : 'บุคลากร';
+                const initials = name.split(' ').map(word => word.charAt(0)).join('').substring(0, 2);
+                
+                this.src = `data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:%23FDC601;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:%23ffdb4d;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="120" height="120" fill="url(%23grad)" rx="60"/>
+                    <text x="60" y="70" text-anchor="middle" font-size="32" font-weight="bold" fill="%23000">${initials}</text>
+                </svg>`;
+            });
+        });
+
+        // Email Subscription Enhancement
+        const emailForm = document.querySelector('.email-subscribe');
+        if (emailForm) {
+            const emailInput = emailForm.querySelector('input[type="email"]');
+            const submitButton = emailForm.querySelector('button');
+            
+            submitButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                
+                if (email && email.includes('@')) {
+                    // Simulate subscription
+                    submitButton.innerHTML = '<i class="bi bi-check-circle"></i> สำเร็จ!';
+                    submitButton.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
+                    emailInput.value = '';
+                    
+                    setTimeout(() => {
+                        submitButton.innerHTML = '<i class="bi bi-send"></i> สมัคร';
+                        submitButton.style.background = '';
+                    }, 3000);
+                } else {
+                    emailInput.style.borderColor = '#dc3545';
+                    emailInput.style.boxShadow = '0 0 10px rgba(220, 53, 69, 0.3)';
+                    
+                    setTimeout(() => {
+                        emailInput.style.borderColor = '';
+                        emailInput.style.boxShadow = '';
+                    }, 2000);
+                }
+            });
+        }
+
+        // Performance Optimization: Lazy Loading for Images
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                }
+            });
+        });
+
+        // Apply lazy loading to images (if needed)
+        document.querySelectorAll('img[data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+
+        console.log('🌟 โรงเรียนสรอยเสรีวิทยา - ระบบบุคลากรเวอร์ชั่นใหม่พร้อมใช้งาน!');
+    </script>
+
+    <!-- Ripple Animation CSS -->
+    <style>
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Additional Advanced Animations */
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Dark Mode Support (Future Enhancement) */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #1a1a00;
+                --bg-secondary: #2d2d00;
+                --text-primary: #ffffff;
+                --accent-color: #FDC601;
+            }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            .staff-card {
+                border-width: 3px;
+            }
+            
+            .styled-link {
+                border: 2px solid #000;
+            }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .floating-element,
+            .scroll-progress,
+            .search-box,
+            .social-icons {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .staff-card {
+                background: white !important;
+                border: 1px solid #000 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</body>
+</html>
